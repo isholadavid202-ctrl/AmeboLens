@@ -1,0 +1,16 @@
+media:
+  input: media
+  output: media
+content:
+  - name: posts
+    label: News stories
+    type: file
+    path: posts.json
+    list: true
+    fields:
+      - { name: title, label: Headline, type: string, required: true }
+      - { name: section, label: Section, type: select, required: true, options: { values: [Nigeria, Politics, Business, Technology, Sports, Entertainment] } }
+      - { name: date, label: Date, type: date, required: true }
+      - { name: summary, label: Short summary, type: string, required: true }
+      - { name: image, label: Photo, type: image }
+      - { name: body, label: Full story, type: text, required: true }
