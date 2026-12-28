@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AmeboLens</title>
+<meta name="claude:search" content="AmeboLens is a news website layout with a front page, section pages, article pages and headline search. It has a green lens masthead and serif headlines, and its stories are sample placeholders.">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,700&family=Public+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#132a24;--mute:#56685f;--line:#d5ded9;--brand:#00644f;--on:#fff;--gold:#f2b705;--soft:#eef4f1;box-sizing:border-box;padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0f1b17;--ink:#e8f0ec;--mute:#9db1a7;--line:#2b4038;--brand:#4fc9a6;--on:#06231a;--soft:#172822}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0f1b17;--ink:#e8f0ec;--mute:#9db1a7;--line:#2b4038;--brand:#4fc9a6;--on:#06231a;--soft:#172822}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 "Public Sans",system-ui,sans-serif}
+a{color:inherit;text-decoration:none}a:hover h2,a:hover h3{text-decoration:underline}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.w{max-width:1100px;margin:auto;padding:0 20px}
+.top{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;padding-top:18px;padding-bottom:14px}
+.logo{font:700 clamp(2rem,7vw,3.2rem)/1 Newsreader,Georgia,serif;letter-spacing:-.02em}
+.logo i{display:inline-block;width:.55em;height:.55em;border:.12em solid var(--brand);border-radius:50%;background:var(--gold);margin:0 .04em}
+input{font:inherit;padding:9px 12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);max-width:100%}
+nav{background:var(--brand);color:var(--on);font-weight:600}
+nav .w{display:flex;overflow-x:auto}
+nav a{padding:11px 14px;white-space:nowrap;border-bottom:4px solid transparent}
+nav a[aria-current]{border-color:var(--gold)}
+.note{background:var(--soft);font-size:.85rem;padding:6px 0}
+h1,h2,h3{font-family:Newsreader,Georgia,serif;line-height:1.15;margin:0 0 8px}
+p{margin:0 0 10px}small{color:var(--mute)}
+.lead{display:grid;grid-template-columns:2fr 1fr;gap:32px;padding:28px 0;border-bottom:2px solid var(--ink)}
+img.art{display:block;width:100%;object-fit:cover}.art{aspect-ratio:16/9;background:radial-gradient(circle at 70% 40%,var(--gold) 0 14%,transparent 14.5%),repeating-radial-gradient(circle at 70% 40%,var(--brand) 0 30px,#0b4a3b 30px 60px);margin-bottom:12px}
+.lead h2{font-size:clamp(1.8rem,4vw,2.7rem)}
+ol{padding-left:22px;margin:0}ol li{padding:9px 0;border-bottom:1px solid var(--line);font:500 1.1rem/1.3 Newsreader,Georgia,serif}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;padding:24px 0}
+.grid a{border-top:3px solid var(--brand);padding-top:10px}
+.grid h3{font-size:1.35rem}
+article{max-width:680px;margin:auto;padding:32px 0;font-size:1.08rem}article h1{font-size:clamp(2rem,5vw,3rem)}
+#desk{max-width:680px;margin:auto;padding:24px 0}#desk label{display:block;font-weight:600;margin:14px 0 4px}
+#desk input,#desk select,textarea{width:100%;font:inherit;padding:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+button{font:600 1rem "Public Sans",sans-serif;padding:10px 18px;margin:12px 8px 0 0;border:1px solid var(--brand);background:var(--brand);color:var(--on);cursor:pointer}
+button.alt{background:none;color:var(--brand)}button:disabled{opacity:.5}
+#list div{border-bottom:1px solid var(--line);padding:12px 0}.body{white-space:pre-wrap;overflow-wrap:anywhere}h1,h2,h3{overflow-wrap:anywhere}
+footer{border-top:2px solid var(--ink);margin-top:30px;padding:24px 0;color:var(--mute)}
+@media(max-width:760px){.lead,.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="w top"><a class="logo" href="#home" aria-label="AmeboLens home">AmeboL<i></i>ns</a>
+<div><small id="date"></small><br><input id="q" type="search" placeholder="Search stories" aria-label="Search stories"></div></header>
+<nav aria-label="Sections"><div class="w" id="nav"></div></nav>
+<div class="note" id="note"><div class="w">Preview edition: all stories here are made-up samples until you post your first one.</div></div>
+<main class="w" id="main"></main>
+<footer><div class="w"><p><b>AmeboLens</b> · amebolens.com</p><p>News in clear focus.</p></div></footer>
+<script>
+const S=["Nigeria","Politics","Business","Technology","Sports","Entertainment"];
+const SAMPLES=[
+["roads","Nigeria","Sample: Town unveils plan to repair its busiest roads","Residents would get a public timetable showing which streets are fixed first."],
+["budget","Politics","Sample: Council opens draft budget to public comment","Traders and parents are invited to say where the money should go."],
+["market","Business","Sample: Market women launch shared delivery service","The group hopes pooling transport will cut costs for small sellers."],
+["solar","Technology","Sample: Students build solar charger for night study","The low-cost kit was designed to keep phones and lamps running."],
+["final","Sports","Sample: Underdogs reach local cup final on penalties","A young goalkeeper made two saves to send the home side through."],
+["film","Entertainment","Sample: Community film night draws a full house","Short films by first-time directors were screened in the open air."],
+["clinic","Nigeria","Sample: New clinic hours aim to serve working families","Evening opening would be tested for three months."]];
+let A=SAMPLES;
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const $=id=>document.getElementById(id),link=a=>"#story-"+a[0];
+const pic=a=>a[6]?`<img class="art" src="${a[6]}" alt="">`:'<div class="art"></div>';
+const card=a=>`<a href="${link(a)}"><small>${a[1]}</small><h3>${a[2]}</h3><p>${a[3]}</p></a>`;
+function show(){
+const slug=s=>s.toLowerCase().replace(" ","-");
+const h=location.hash.slice(1)||"home",q=$("q").value.trim().toLowerCase();
+$("nav").innerHTML=["Home",...S].map(s=>`<a href="#${slug(s)}" ${h===slug(s)?'aria-current="page"':""}>${s}</a>`).join("");
+const st=A.find(a=>"story-"+a[0]===h),sec=S.find(s=>s.toLowerCase()===h);
+let out;
+if(q){const r=A.filter(a=>(a[2]+a[3]+a[1]).toLowerCase().includes(q));out=`<div class="grid">${r.map(card).join("")||"<p>No stories match. Try a shorter word.</p>"}</div>`}
+else if(st)out=`<article><a href="#${st[1].toLowerCase()}"><small>${st[1]}</small></a><h1>${st[2]}</h1><p><small>By AmeboLens Staff ${st[5]||""}</small></p>${pic(st)}<p><b>${st[3]}</b></p><div class="body">${st[4]||"This is a sample story. Your own stories show their full text here."}</div></article>`;
+else if(sec)out=`<h1 style="margin-top:24px">${sec}</h1><div class="grid">${A.filter(a=>a[1]===sec).map(card).join("")||"<p>No stories in this section yet.</p>"}</div>`;
+else out=`${A.length?"":"<p>No stories yet.</p>"}<section class="lead" ${A.length?"":"hidden"}><a href="${link(A[0]||[""])}">${pic(A[0]||[])}<h2>${(A[0]||[])[2]}</h2><p>${(A[0]||[])[3]}</p></a><aside><h2>Latest</h2><ol>${A.slice(1,5).map(a=>`<li><a href="${link(a)}">${a[2].replace("Sample: ","")}</a></li>`).join("")}</ol></aside></section><div class="grid">${A.slice(1).map(card).join("")}</div>`;
+$("main").innerHTML=out}
+$("date").textContent=new Date().toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+$("q").oninput=show;
+fetch("posts.json",{cache:"no-store"}).then(r=>r.json()).then(d=>{
+if(!Array.isArray(d)||!d.length)return;
+A=d.map((p,i)=>({p,i})).sort((a,b)=>String(b.p.date||"").localeCompare(String(a.p.date||""))||b.i-a.i)
+.map(({p,i})=>[String(i),esc(p.section),esc(p.title),esc(p.summary),esc(p.body),esc(p.date),esc(String(p.image||"").replace(/^\//,""))]);
+$("note").hidden=true;show()}).catch(()=>{});
+onhashchange=()=>{$("q").value="";show();scrollTo(0,0)};
+show();
+</script>
+</body>
+</html>
